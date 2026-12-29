@@ -25,7 +25,7 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="art/top-day.webp"><img src="art/top-night.webp" width="416" alt="Top 2% of about 42,000 people in the GenAI Exchange Hackathon, on my own."></picture>
 <picture><source media="(prefers-color-scheme: light)" srcset="art/path-day.webp"><img src="art/path-night.webp" width="416" alt="InAmigos Foundation: interned in data analytics and web development. ICPC Huawei Challenge: entered on my own, on Codeforces."></picture>
 
-<a href="https://github.com/Jay2707"><picture><source media="(prefers-color-scheme: light)" srcset="art/year-day.svg"><img src="art/year-night.svg" width="100%" alt="My GitHub contributions over the past year, one block for each day. It redraws itself every night."></picture></a>
+<a href="https://github.com/Jay2707"><picture><source media="(prefers-color-scheme: light)" srcset="art/year-day.svg"><img src="art/year-night.svg" width="100%" alt="My GitHub contributions over the past year, one square for each day. It redraws itself every night."></picture></a>
 
 <br>
 
