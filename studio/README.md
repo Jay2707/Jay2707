@@ -1,16 +1,15 @@
-Source for the pictures in the profile README. The whole page is one wire.
-
-- `line.py` is the drawing.
-- `scene.py` bends it into brass or a glowing filament and ray-traces it with Blender.
-- `make.py` holds the words, sets the type and writes `art/`.
-- `readme.py` writes the README, links included.
+Source for the pictures in the profile README.
 
 ```bash
-npm i && pip install bpy==5.3.1 numpy scipy pillow fonttools brotli
+npm i && sh all.sh
 ```
 
 ```bash
-python scene.py day && python scene.py night && python make.py && python readme.py
+pip install numpy scipy pillow fonttools brotli resvg-py && python make.py
 ```
 
-It needs Python 3.13 and takes about twenty minutes without a graphics card.
+Words and tools live in `make.py`, block models in `scenes.js`. `render.js` needs Playwright with Chromium.
+
+`year.py` draws the contributions. `.github/workflows/year.yml` runs it every night, so nothing there is made by hand.
+
+Logos are from [Simple Icons](https://simpleicons.org) and belong to their owners.

@@ -1,0 +1,28 @@
+name: Draw the year
+on:
+  schedule:
+    - cron: '17 20 * * *'
+  push:
+    paths: [studio/year.py, .github/workflows/year.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the past year of contributions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f login="$LOGIN" -f query='query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar {
+            totalContributions weeks { contributionDays { date weekday contributionCount contributionLevel } } } } } }' | python3 studio/year.py
+      - name: Save it if it changed
+        run: |
+          git add art/year-day.svg art/year-night.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Draw the year'
+          git push
